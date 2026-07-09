@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Module 5: Stress, Lifestyle, and Health</title>
+
+  <style>
+    :root {
+      --navy: #12395b;
+      --blue: #1f6f9f;
+      --teal: #0f8b8d;
+      --light-teal: #e7f7f7;
+      --light-blue: #eef6fb;
+      --cream: #fffdf7;
+      --gray: #4a4a4a;
+      --border: #d8e4ea;
+      --white: #ffffff;
+      --focus: #ffbf47;
+      --green: #1b7f3a;
+      --red: #a83232;
+      --orange-bg: #fff5e6;
+      --orange-border: #b26b00;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--teal));
+      color: var(--white);
+      padding: 36px 24px;
+      border-radius: 0 0 24px 24px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+
+    header p {
+      max-width: 900px;
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .accessibility-note {
+      background: var(--light-blue);
+      border-left: 6px solid var(--blue);
+      padding: 16px;
+      margin: 24px 0;
+      border-radius: 8px;
+    }
+
+    .progress-wrapper {
+      background: var(--white);
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      background: #e9eef2;
+      border-radius: 999px;
+      overflow: hidden;
+      height: 18px;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      width: 0%;
+      background: var(--teal);
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0;
+    }
+
+    nav a {
+      color: var(--navy);
+      background: var(--white);
+      border: 2px solid var(--blue);
+      padding: 10px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      background: var(--light-teal);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    section {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    h2 {
+      color: var(--navy);
+      margin-top: 0;
+      border-bottom: 3px solid var(--light-teal);
+      padding-bottom: 8px;
+    }
+
+    h3 {
+      color: var(--blue);
+    }
+
+    .definition-box {
+      background: var(--light-teal);
+      border-left: 6px solid var(--teal);
+      padding: 18px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      margin: 18px 0;
+    }
+
+    .note-box {
+      background: var(--orange-bg);
+      border-left: 6px solid var(--orange-border);
+      padding: 18px;
+      border-radius: 8px;
+      margin: 18px 0;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: var(--light-blue);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card h3 {
+      margin-top: 0;
+    }
+
+    .mini-diagram {
+      background: var(--light-blue);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0;
+    }
+
+    .diagram-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .diagram-step {
+      background: var(--white);
+      border: 2px solid var(--teal);
+      border-radius: 12px;
+      padding: 14px;
+      min-width: 150px;
+      flex: 1 1 150px;
+      text-align: center;
+      font-weight: bold;
+      color: var(--navy);
+    }
+
+    .arrow {
+      font-size: 1.5rem;
+      align-self: center;
+      color: var(--teal);
+      font-weight: bold;
+    }
+
+    details {
+      background: var(--light-blue);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+      color: var(--navy);
+    }
+
+    summary:focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    button {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 11px 14px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    button:hover,
+    button:focus {
+      background: var(--blue);
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .secondary-button {
+      background: var(--teal);
+    }
+
+    .quiz-question {
+      background: var(--light-blue);
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 8px 0;
+      background: var(--white);
+      color: var(--navy);
+      border: 2px solid var(--border);
+    }
+
+    .quiz-option:hover,
+    .quiz-option:focus {
+      background: var(--light-teal);
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #f5f5f5;
+      border-left: 5px solid var(--blue);
+      min-height: 48px;
+    }
+
+    .correct {
+      border-left: 6px solid var(--green);
+      background: #edf8ef;
+    }
+
+    .incorrect {
+      border-left: 6px solid var(--red);
+      background: #fff1f1;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      border: 1px solid var(--border);
+      padding: 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    .comparison-table th {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .comparison-table tr:nth-child(even) td {
+      background: var(--light-blue);
+    }
+
+    .reflection-box {
+      width: 100%;
+      min-height: 130px;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 1rem;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--gray);
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 700px) {
+      header h1 {
+        font-size: 1.5rem;
+      }
+
+      .container {
+        padding: 14px;
+      }
+
+      section {
+        padding: 18px;
+      }
+
+      .arrow {
+        display: none;
+      }
+
+      .comparison-table,
+      .comparison-table thead,
+      .comparison-table tbody,
+      .comparison-table th,
+      .comparison-table td,
+      .comparison-table tr {
+        display: block;
+      }
+
+      .comparison-table th {
+        margin-top: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <h1>Module 5: Stress, Lifestyle, and Health</h1>
+      <p>
+        Explore how stressors affect the body and mind, how people cope with stress, and how lifestyle, personality, and perceived control influence health.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <div class="accessibility-note">
+      <strong>Accessibility note:</strong> This page uses clear headings, high contrast, keyboard-friendly buttons, readable text, and no color-only instructions.
+    </div>
+
+    <div class="progress-wrapper" aria-live="polite">
+      <strong>Your progress on this page:</strong>
+      <span id="progressText">0 of 8 sections explored</span>
+      <div class="progress-bar" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <nav aria-label="Module 5 page navigation">
+      <a href="#stress">Stress and Stressors</a>
+      <a href="#types-stressors">Types of Stressors</a>
+      <a href="#fight-flight">Fight or Flight</a>
+      <a href="#gas">General Adaptation Syndrome</a>
+      <a href="#hpa-health">HPA System and Health</a>
+      <a href="#conflict">Conflict</a>
+      <a href="#coping">Coping</a>
+      <a href="#personality-control">Personality and Control</a>
+      <a href="#practice">Practice Check</a>
+      <a href="#reflection">Reflection</a>
+    </nav>
+
+    <section id="stress" data-section="1">
+      <h2>1. Stress and Stressors</h2>
+
+      <div class="definition-box">
+        <strong>Stress</strong> is the response to perceived threats or challenges. <strong>Stressors</strong> are the stimuli or events that cause strain.
+      </div>
+
+      <p>
+        Stress can include physiological, psychological, and emotional reactions. It is important not to confuse the response with the cause. Stress is the response; stressors are the cause.
+      </p>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3>Eustress</h3>
+          <p>
+            Eustress is the stress response to agreeable or positive stressors.
+          </p>
+          <p><strong>Example:</strong> Getting married.</p>
+        </article>
+
+        <article class="card">
+          <h3>Distress</h3>
+          <p>
+            Distress is the stress response to unpleasant or undesirable stressors.
+          </p>
+          <p><strong>Example:</strong> Getting fired.</p>
+        </article>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Question:</strong> Stressors are best described as:</p>
+        <button class="quiz-option" onclick="quizFeedback(false, 'stress1')">The body’s response to a challenge</button>
+        <button class="quiz-option" onclick="quizFeedback(true, 'stress1')">The events or stimuli that cause strain</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'stress1')">Only positive life events</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'stress1')">Only emotional reactions</button>
+        <div class="feedback" id="stress1">Choose an answer.</div>
+      </div>
+
+      <button onclick="markComplete(1)">Mark this section complete</button>
+    </section>
+
+    <section id="types-stressors" data-section="2">
+      <h2>2. Types of Stressors</h2>
+
+      <p>
+        Stressors can come from major life events, catastrophes, chronic situations, acculturative stress, daily hassles, and many other experiences.
+      </p>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3>Major Life Events</h3>
+          <p>
+            Major events require significant life adjustment, such as marriage, birth of a child, or change in job.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Social Readjustment Rating Scale</h3>
+          <p>
+            Holmes and Rahe developed the SRRS to measure the impact of major life events based on severity and frequency.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Catastrophes and Trauma</h3>
+          <p>
+            Emotionally intense events, such as being a victim of a crime, may contribute to serious stress reactions.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Posttraumatic Stress Disorder</h3>
+          <p>
+            PTSD is a psychological disorder involving exposure to or threat of death, serious injury, or sexual violence. Symptoms may include disturbing memories, nightmares, flashbacks, and distress.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Chronic Stress</h3>
+          <p>
+            Ongoing stress, such as chronic illness, poverty, caregiving stress, or daily hardship, can take a serious toll on health.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Acculturative Stress</h3>
+          <p>
+            Stress that may occur when moving to a new culture. Social support and integrating old and new cultures can help reduce its effects.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Daily Hassles</h3>
+          <p>
+            Minor, regularly occurring problems that can act as stressors.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Uplifts</h3>
+          <p>
+            Positive experiences that may help balance the effects of everyday stressors.
+          </p>
+        </article>
+      </div>
+
+      <div class="note-box">
+        <strong>Research reminder:</strong> The SRRS can show relationships between life events and health problems, but correlations do not automatically prove cause and effect.
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Question:</strong> Minor, regularly occurring problems are called:</p>
+        <button class="quiz-option" onclick="quizFeedback(true, 'type1')">Daily hassles</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'type1')">Uplifts</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'type1')">Catecholamines</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'type1')">Corticosteroids</button>
+        <div class="feedback" id="type1">Choose an answer.</div>
+      </div>
+
+      <button onclick="markComplete(2)">Mark this section complete</button>
+    </section>
+
+    <section id="fight-flight" data-section="3">
+      <h2>3. Fight or Flight</h2>
+
+      <p>
+        When faced with a threatening situation, the brain helps prepare the body for emergency action. Portions of the brain, including the hypothalamus, activate the sympathetic nervous system.
+      </p>
+
+      <div class="mini-diagram" role="img" aria-label="A text diagram showing threat, hypothalamus, sympathetic nervous system, catecholamines, and fight or flight body changes.">
+        <h3>Fight-or-flight pathway</h3>
+        <div class="diagram-row">
+          <div class="diagram-step">Perceived threat</div>
+          <div class="arrow">→</div>
+          <div class="diagram-step">Hypothalamus</div>
+          <div class="arrow">→</div>
+          <div class="diagram-step">Sympathetic nervous system</div>
+          <div class="arrow">→</div>
+          <div class="diagram-step">Epinephrine and norepinephrine</div>
+          <div class="arrow">→</div>
+          <div class="diagram-step">Body prepares for action</div>
+        </div>
+      </div>
+
+      <h3>Common body changes</h3>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3>Heart and Blood Pressure</h3>
+          <p>
+            Heart rate and blood pressure increase.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Breathing</h3>
+          <p>
+            Respiration increases.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Muscles</h3>
+          <p>
+            Blood flow to the muscles increases.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Digestion and Pupils</h3>
+          <p>
+            Digestion slows down and pupils dilate.
+          </p>
+        </article>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Question:</strong> Fight or flight is most directly associated with activation of the:</p>
+        <button class="quiz-option" onclick="quizFeedback(false, 'ff1')">Parasympathetic nervous system</button>
+        <button class="quiz-option" onclick="quizFeedback(true, 'ff1')">Sympathetic nervous system</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'ff1')">Somatic nervous system only</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'ff1')">Visual cortex</button>
+        <div class="feedback" id="ff1">Choose an answer.</div>
+      </div>
+
+      <button onclick="markComplete(3)">Mark this section complete</button>
+    </section>
+
+    <section id="gas" data-section="4">
+      <h2>4. General Adaptation Syndrome</h2>
+
+      <p>
+        The general adaptation syndrome describes the body’s predictable response to stressors over time. It includes three stages: alarm, resistance, and exhaustion.
+      </p>
+
+      <div class="mini-diagram" role="img" aria-label="A text diagram showing the three stages of general adaptation syndrome: alarm, resistance, and exhaustion.">
+        <h3>Three stages of the general adaptation syndrome</h3>
+        <div class="diagram-row">
+          <div class="diagram-step">Alarm Stage</div>
+          <div class="arrow">→</div>
+          <div class="diagram-step">Resistance Stage</div>
+          <div class="arrow">→</div>
+          <div class="diagram-step">Exhaustion Stage</div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3>Alarm Stage</h3>
+          <p>
+            The initial response to a threatening situation. Arousal increases as the body prepares to deal with the threat.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Resistance Stage</h3>
+          <p>
+            The body maintains a high level of arousal while dealing with the threat. During this stage, response to new stressors may decrease, and signs of diseases of adaptation can appear.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Exhaustion Stage</h3>
+          <p>
+            The body’s resources become depleted, increasing vulnerability to illness, physical exhaustion, and even death.
+          </p>
+        </article>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Question:</strong> In which stage do the body’s resources become depleted?</p>
+        <button class="quiz-option" onclick="quizFeedback(false, 'gas1')">Alarm stage</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'gas1')">Resistance stage</button>
+        <button class="quiz-option" onclick="quizFeedback(true, 'gas1')">Exhaustion stage</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'gas1')">Uplift stage</button>
+        <div class="feedback" id="gas1">Choose an answer.</div>
+      </div>
+
+      <button onclick="markComplete(4)">Mark this section complete</button>
+    </section>
+
+    <section id="hpa-health" data-section="5">
+      <h2>5. The HPA System, Stress, and Health</h2>
+
+      <p>
+        The hypothalamic-pituitary-adrenal system, or HPA system, helps oversee the body’s stress response. When a stressful situation arises, the hypothalamus alerts the pituitary gland, which signals the adrenal cortex.
+      </p>
+
+      <div class="mini-diagram" role="img" aria-label="A text diagram showing the hypothalamus, pituitary gland, adrenal cortex, and cortisol.">
+        <h3>HPA system pathway</h3>
+        <div class="diagram-row">
+          <div class="diagram-step">Hypothalamus</div>
+          <div class="arrow">→</div>
+          <div class="diagram-step">Pituitary gland</div>
+          <div class="arrow">→</div>
+          <div class="diagram-step">Adrenal cortex</div>
+          <div class="arrow">→</div>
+          <div class="diagram-step">Cortisol and other corticosteroids</div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3>Cortisol</h3>
+          <p>
+            Cortisol prepares the body to confront a threat. In short bursts, it can support defense responses. When levels remain high over time, immune functioning may decrease.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Stress and Immunity</h3>
+          <p>
+            Chronic stress can tax the immune system and compromise lymphocyte functioning.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Stress-Related Behaviors</h3>
+          <p>
+            During stress, people may sleep poorly, eat erratically, increase alcohol or drug use, or make other health-compromising choices.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Stress and Illness</h3>
+          <p>
+            Stressors have been linked to health problems such as ulcers, cancer, and cardiovascular disease.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Health Psychology</h3>
+          <p>
+            Health psychology explores biological, psychological, and social factors that contribute to illness and health.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Psychoneuroimmunology</h3>
+          <p>
+            Psychoneuroimmunology studies the complex interplay of psychological, neurological, and immunological factors involved in stress.
+          </p>
+        </article>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Question:</strong> Which field studies psychological, neurological, and immunological factors involved in stress?</p>
+        <button class="quiz-option" onclick="quizFeedback(false, 'hpa1')">Developmental psychology</button>
+        <button class="quiz-option" onclick="quizFeedback(true, 'hpa1')">Psychoneuroimmunology</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'hpa1')">Behaviorism</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'hpa1')">Gestalt psychology</button>
+        <div class="feedback" id="hpa1">Choose an answer.</div>
+      </div>
+
+      <button onclick="markComplete(5)">Mark this section complete</button>
+    </section>
+
+    <section id="conflict" data-section="6">
+      <h2>6. Conflict as a Source of Stress</h2>
+
+      <div class="definition-box">
+        <strong>Conflict</strong> is the discomfort felt when making tough choices.
+      </div>
+
+      <p>
+        Some conflicts involve choosing between attractive options. Others involve unattractive options, mixed choices, or more complicated decisions with several alternatives.
+      </p>
+
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th scope="col">Conflict Type</th>
+            <th scope="col">Description</th>
+            <th scope="col">Simple Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Approach-Approach Conflict</td>
+            <td>Choosing between two attractive options.</td>
+            <td>Choosing between two fun vacation plans.</td>
+          </tr>
+          <tr>
+            <td>Approach-Avoidance Conflict</td>
+            <td>One option has both positive and negative features.</td>
+            <td>Taking a great job that requires a long commute.</td>
+          </tr>
+          <tr>
+            <td>Avoidance-Avoidance Conflict</td>
+            <td>Choosing between two unattractive options.</td>
+            <td>Choosing between paying a fine or attending a required class.</td>
+          </tr>
+          <tr>
+            <td>Double Approach-Avoidance Conflict</td>
+            <td>Choosing between two options that each have attractive and unattractive qualities.</td>
+            <td>Choosing between two jobs, each with benefits and drawbacks.</td>
+          </tr>
+          <tr>
+            <td>Multiple Approach-Avoidance Conflict</td>
+            <td>A decision involving more than two possible choices, each with positives and negatives.</td>
+            <td>Choosing among several schools, jobs, or housing options.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="quiz-question">
+        <p><strong>Question:</strong> Choosing between two unpleasant options is called:</p>
+        <button class="quiz-option" onclick="quizFeedback(false, 'conflict1')">Approach-approach conflict</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'conflict1')">Approach-avoidance conflict</button>
+        <button class="quiz-option" onclick="quizFeedback(true, 'conflict1')">Avoidance-avoidance conflict</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'conflict1')">Eustress conflict</button>
+        <div class="feedback" id="conflict1">Choose an answer.</div>
+      </div>
+
+      <button onclick="markComplete(6)">Mark this section complete</button>
+    </section>
+
+    <section id="coping" data-section="7">
+      <h2>7. Coping With Stress</h2>
+
+      <div class="definition-box">
+        <strong>Coping</strong> refers to the cognitive, behavioral, and emotional abilities used to manage something perceived as difficult or challenging.
+      </div>
+
+      <p>
+        Coping begins with appraisal. In <strong>primary appraisal</strong>, people decide whether an event is irrelevant, positive, challenging, or harmful. In <strong>secondary appraisal</strong>, people decide how they will respond and whether they have the ability to cope.
+      </p>
+
+      <div class="mini-diagram" role="img" aria-label="A text diagram showing primary appraisal, secondary appraisal, and coping response.">
+        <h3>Coping appraisal process</h3>
+        <div class="diagram-row">
+          <div class="diagram-step">Primary appraisal: What does this event mean?</div>
+          <div class="arrow">→</div>
+          <div class="diagram-step">Secondary appraisal: What can I do?</div>
+          <div class="arrow">→</div>
+          <div class="diagram-step">Coping response</div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3>Problem-Focused Coping</h3>
+          <p>
+            Attempts to reduce stress directly by changing the stressor or the way we interact with it.
+          </p>
+          <p><strong>Example:</strong> Talking directly with a coworker to solve a problem.</p>
+        </article>
+
+        <article class="card">
+          <h3>Emotion-Focused Coping</h3>
+          <p>
+            Attempts to reduce stress by addressing the emotions surrounding the problem rather than solving the problem itself.
+          </p>
+          <p><strong>Example:</strong> Talking with a friend about your feelings regarding a coworker conflict.</p>
+        </article>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Question:</strong> Going directly to a coworker to discuss and solve a problem is an example of:</p>
+        <button class="quiz-option" onclick="quizFeedback(true, 'cope1')">Problem-focused coping</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'cope1')">Emotion-focused coping</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'cope1')">Acculturative stress</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'cope1')">Avoidance-avoidance conflict</button>
+        <div class="feedback" id="cope1">Choose an answer.</div>
+      </div>
+
+      <button onclick="markComplete(7)">Mark this section complete</button>
+    </section>
+
+    <section id="personality-control" data-section="8">
+      <h2>8. Personality, Personal Control, and Stress</h2>
+
+      <p>
+        Personality and perceived control can influence how people cope with stress and how vulnerable they may be to stress-related illness.
+      </p>
+
+      <h3>Personality and stress</h3>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3>Type A Personality</h3>
+          <p>
+            Competitive, aggressive, and impatient. Type A individuals are more likely to develop cardiovascular disease than Type B individuals.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Type B Personality</h3>
+          <p>
+            More relaxed, patient, and nonaggressive.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Type D Personality</h3>
+          <p>
+            Characterized by worry, tension, bad moods, and social inhibition. It may help predict outcomes for people who already have heart disease.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Hardiness</h3>
+          <p>
+            A personality characteristic linked with resilience, optimism, and better ability to manage stress.
+          </p>
+        </article>
+      </div>
+
+      <h3>Locus of control</h3>
+
+      <div class="card-grid">
+        <article class="card">
+          <h3>External Locus of Control</h3>
+          <p>
+            The perception that chance or outside forces determine one’s fate.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Internal Locus of Control</h3>
+          <p>
+            The perception that one has control over one’s own destiny.
+          </p>
+        </article>
+      </div>
+
+      <div class="note-box">
+        <strong>Personal control connection:</strong> People with a stronger internal locus of control tend to achieve more in school and work, act more independently, experience better health, and report less depression than those with a stronger external locus of control.
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Question:</strong> The belief that one has control over one’s own destiny is called:</p>
+        <button class="quiz-option" onclick="quizFeedback(false, 'control1')">External locus of control</button>
+        <button class="quiz-option" onclick="quizFeedback(true, 'control1')">Internal locus of control</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'control1')">Type D personality</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'control1')">Daily hassle</button>
+        <div class="feedback" id="control1">Choose an answer.</div>
+      </div>
+
+      <button onclick="markComplete(8)">Mark this section complete</button>
+    </section>
+
+    <section id="practice">
+      <h2>9. Practice Check</h2>
+
+      <p>
+        Use these questions to review the major ideas from this interactive page before completing your Module 5 self-check, written assignment, or test.
+      </p>
+
+      <div class="quiz-question">
+        <p><strong>Question 1:</strong> Positive stress is called:</p>
+        <button class="quiz-option" onclick="quizFeedback(true, 'q1')">Eustress</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q1')">Distress</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q1')">Exhaustion</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q1')">Avoidance</button>
+        <div class="feedback" id="q1">Choose an answer.</div>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Question 2:</strong> The SRRS was developed to measure:</p>
+        <button class="quiz-option" onclick="quizFeedback(true, 'q2')">The impact of major life events</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q2')">Only sleep quality</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q2')">Only personality type</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q2')">The number of lymphocytes only</button>
+        <div class="feedback" id="q2">Choose an answer.</div>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Question 3:</strong> The HPA system ultimately signals the release of:</p>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q3')">Dopamine only</button>
+        <button class="quiz-option" onclick="quizFeedback(true, 'q3')">Cortisol and other corticosteroids</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q3')">Melatonin only</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q3')">Insulin only</button>
+        <div class="feedback" id="q3">Choose an answer.</div>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Question 4:</strong> Talking with a friend to manage feelings about a stressful situation is an example of:</p>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q4')">Problem-focused coping</button>
+        <button class="quiz-option" onclick="quizFeedback(true, 'q4')">Emotion-focused coping</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q4')">Fight or flight</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q4')">The alarm stage</button>
+        <div class="feedback" id="q4">Choose an answer.</div>
+      </div>
+
+      <div class="quiz-question">
+        <p><strong>Question 5:</strong> A competitive, aggressive, impatient pattern is associated with:</p>
+        <button class="quiz-option" onclick="quizFeedback(true, 'q5')">Type A personality</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q5')">Type B personality</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q5')">Hardiness only</button>
+        <button class="quiz-option" onclick="quizFeedback(false, 'q5')">External locus only</button>
+        <div class="feedback" id="q5">Choose an answer.</div>
+      </div>
+    </section>
+
+    <section id="reflection">
+      <h2>10. Reflection: Connect Stress and Health to Real Life</h2>
+
+      <p>
+        Choose one concept from this page, such as eustress, distress, daily hassles, fight or flight, general adaptation syndrome, the HPA system, problem-focused coping, emotion-focused coping, Type A personality, hardiness, or locus of control.
+        In the box below, explain how that concept connects to real life.
+      </p>
+
+      <label for="reflectionText"><strong>Your reflection:</strong></label>
+      <textarea id="reflectionText" class="reflection-box" placeholder="Example: Problem-focused coping helps explain why I..."></textarea>
+
+      <div class="button-row">
+        <button onclick="copyReflection()">Copy my reflection</button>
+        <button onclick="clearReflection()" class="secondary-button">Clear box</button>
+      </div>
+
+      <div class="feedback" id="copyFeedback">
+        Your reflection will stay on this page unless you copy it.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Module 5 Interactive Page: Stress, Lifestyle, and Health | Designed for Canvas iframe use
+  </footer>
+
+  <script>
+    const completedSections = new Set();
+
+    function markComplete(sectionNumber) {
+      completedSections.add(sectionNumber);
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const totalSections = 8;
+      const completed = completedSections.size;
+      const percent = (completed / totalSections) * 100;
+
+      document.getElementById("progressText").textContent =
+        completed + " of " + totalSections + " sections explored";
+
+      document.getElementById("progressFill").style.width = percent + "%";
+    }
+
+    function quizFeedback(isCorrect, elementId) {
+      const feedback = document.getElementById(elementId);
+
+      if (isCorrect) {
+        feedback.className = "feedback correct";
+        feedback.innerHTML = "<strong>Correct.</strong> Nice work.";
+      } else {
+        feedback.className = "feedback incorrect";
+        feedback.innerHTML = "<strong>Try again.</strong> Review the section above and choose the best answer.";
+      }
+    }
+
+    function copyReflection() {
+      const text = document.getElementById("reflectionText").value;
+      const feedback = document.getElementById("copyFeedback");
+
+      if (!text.trim()) {
+        feedback.className = "feedback incorrect";
+        feedback.innerHTML = "<strong>Nothing copied yet.</strong> Type a reflection first.";
+        return;
+      }
+
+      navigator.clipboard.writeText(text).then(function() {
+        feedback.className = "feedback correct";
+        feedback.innerHTML = "<strong>Copied.</strong> You can now paste your response into Canvas if needed.";
+      }).catch(function() {
+        feedback.className = "feedback incorrect";
+        feedback.innerHTML = "<strong>Copy did not work.</strong> Highlight your text manually, then copy and paste it.";
+      });
+    }
+
+    function clearReflection() {
+      document.getElementById("reflectionText").value = "";
+      const feedback = document.getElementById("copyFeedback");
+      feedback.className = "feedback";
+      feedback.innerHTML = "Your reflection will stay on this page unless you copy it.";
+    }
+  </script>
+</body>
+</html>
